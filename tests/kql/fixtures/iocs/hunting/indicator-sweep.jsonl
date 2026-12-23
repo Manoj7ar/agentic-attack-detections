@@ -10,6 +10,9 @@
 {"name": "near miss: low-confidence domain", "expected": false, "rows": {"DnsEvents": [{"Name": "artex.lol", "ClientIP": "{case}"}]}}
 {"name": "near miss: short user agent indicator as one word of a longer user agent", "expected": false, "rows": {"W3CIISLog": [{"cIP": "198.51.100.9", "csUserAgent": "Mozilla/5.0+cyber+monitor", "csUriStem": "/{case}"}]}}
 {"name": "near miss: a domain that only ends like a reported one", "expected": false, "rows": {"DnsEvents": [{"Name": "notc2.lazyown.org", "ClientIP": "{case}"}]}}
+{"name": "near miss: a listed domain in the middle of another domain", "expected": false, "rows": {"DnsEvents": [{"Name": "c2.lazyown.org.example.com", "ClientIP": "{case}"}]}}
+{"name": "near miss: a listed domain in the query string of another site", "expected": false, "rows": {"DeviceNetworkEvents": [{"DeviceName": "{case}", "RemoteUrl": "https://www.example.com/redirect?to=c2.lazyown.org", "RemoteIP": "203.0.113.10"}]}}
+{"name": "reported domain written with a dot at the end", "expected": true, "rows": {"DnsEvents": [{"Name": "c2.lazyown.org.", "ClientIP": "{case}"}]}}
 {"name": "near miss: address next to a reported range", "expected": false, "rows": {"CommonSecurityLog": [{"SourceIP": "10.1.2.3", "DestinationIP": "92.255.58.77", "RequestURL": "https://{case}.example/"}]}}
 {"name": "near miss: a file with another hash", "expected": false, "rows": {"DeviceFileEvents": [{"DeviceName": "{case}", "FolderPath": "C:\\Temp\\b.bin", "SHA256": "0000000000000000000000000000000000000000000000000000000000000000"}]}}
 {"name": "browser-shaped user agent indicator as the whole user agent, IIS log with plus signs", "expected": true, "rows": {"W3CIISLog": [{"cIP": "198.51.100.10", "csUserAgent": "Mozilla/5.0+(compatible;+RedAmon/4.7)", "csUriStem": "/{case}"}]}}

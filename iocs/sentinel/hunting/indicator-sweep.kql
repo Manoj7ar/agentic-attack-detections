@@ -8,7 +8,8 @@
 // matches only when it is the whole user agent, and so does one that starts with "Mozilla/": those are browser-shaped,
 // and a browser-shaped value found inside a longer user agent is usually a real browser. Other user agents of 8 or more
 // characters also match as a phrase inside a longer one, such as artex-readonly/1.0 inside a Boto3 user agent. Each framework folder has its own sweep, which also looks for that
-// framework's command-line strings, file names and paths.
+// framework's command-line strings, file names and paths. A domain matches the host itself or a name under it.
+// A listed name in the middle of another domain, or in the path of another site's URL, does not.
 
 let IOC = _GetWatchlist('AGENTIC_IOCs')
     | where confidence in ("high", "medium") and type in ("ipv4", "user_agent", "domain", "md5", "sha256")
@@ -69,12 +70,14 @@ union isfuzzy=true
             Detail=strcat(DeviceName, " ", FolderPath))
 | summarize Events=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), Details=make_set(Detail, 10)
     by Source, Kind, Observed
+// The host in lower case, without a scheme, port or path, or the dot some logs write at the end
+| extend DomainHost = trim_end(@"\.", extract(@"^(?:[a-z][a-z0-9+.-]*://)?([^/:?#]+)", 1, tolower(Observed)))
 // Name the indicator each value matched. When several match, keep the longest.
 | extend JoinKey=1
 | join kind=inner (IOC | extend JoinKey=1) on JoinKey
 | where (Kind == "address" and type == "ipv4" and ipv4_is_in_range(Observed, value))
     or (Kind == "user agent" and type == "user_agent" and (Observed =~ value or (strlen(value) >= 8 and not(value startswith "Mozilla/") and Observed has value)))
-    or (Kind == "domain" and type == "domain" and Observed has value)
+    or (Kind == "domain" and type == "domain" and (DomainHost =~ value or DomainHost endswith strcat(".", tolower(value))))
     or (Kind == "hash" and type in ("md5", "sha256") and Observed =~ value)
 | extend Length=strlen(value)
 | summarize arg_max(Length, *) by Source, Kind, Observed
