@@ -49,6 +49,9 @@ CASES = [
     ("    product: okta\n    service: okta",
      "    selection:\n        client.userAgent.rawUserAgent|contains: 'agent/'",
      ["user_agent.original"], ["rawUserAgent"]),
+    ("    category: registry_set\n    product: windows",
+     "    selection:\n        TargetObject|endswith: '\\Run\\Updater'\n        Details|contains: 'powershell'",
+     ["registry.path", "registry.data.strings"], ["Details", "winlog.event_data.Details"]),
 ]
 
 
