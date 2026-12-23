@@ -19,9 +19,18 @@ logsource:
     category: webserver
 detection:
     selection_query:
-        cs-uri-query|contains: 'clpzhost='
+        cs-uri-query|contains:
+            - 'clpzhost='
+            - 'breq='
     selection_stem:
-        cs-uri-stem|contains: '/clpz-'
+        cs-uri-stem|contains:
+            - '/clpz-'
+            - '/zqwscnh'
+            - '/zqx86'
+            - '/pwn-lua'
+            - '/pwn-scan'
+            - '/pwn-tcp'
+            - '/pwn-log'
     condition: 1 of selection_*
 falsepositives:
     - None known. The marker strings are the kit's own naming

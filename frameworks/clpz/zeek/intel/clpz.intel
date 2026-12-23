@@ -24,3 +24,8 @@ clpz-estado/1.0	Intel::SOFTWARE	threatdefence-clpz	CLPZ high: User agent of the 
 146.70.248.4	Intel::ADDR	threatdefence-clpz	CLPZ medium: Source of mass fraud requests against the public service (M247) (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
 138.199.58.34	Intel::ADDR	threatdefence-clpz	CLPZ medium: Highest-volume source of mass fraud requests against the public service (M247/CDN77) (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
 149.102.251.167	Intel::ADDR	threatdefence-clpz	CLPZ medium: Address in the campaign's DataCamp range seen probing the file-inclusion endpoint (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
+clpz-s6-tools	Intel::SOFTWARE	threatdefence-clpz	CLPZ high: Automated gateway and proxy interaction agent of the CLPZ kit (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
+clpz-s9	Intel::SOFTWARE	threatdefence-clpz	CLPZ high: Targeted administrative interface probe agent of the CLPZ kit (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
+191.5.126.28	Intel::ADDR	threatdefence-clpz	CLPZ high: High-volume source of automated proxy traffic and mTLS authentication attempts (Claro Brasil) (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
+176.111.37.5	Intel::ADDR	threatdefence-clpz	CLPZ high: Source of automated proxy requests and gateway routing probes (HostRoyale) (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
+192.111.129.145	Intel::ADDR	threatdefence-clpz	CLPZ high: Source of automated API documentation and data source discovery probes (ColoCrossing) (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections

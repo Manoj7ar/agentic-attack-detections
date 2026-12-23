@@ -1,6 +1,6 @@
 {
  "type": "bundle",
- "id": "bundle--cd56f69e-4f10-5be9-a53e-3e932d6ddcee",
+ "id": "bundle--6ed1036d-663b-59ed-9f7f-2f6657f4ccd6",
  "objects": [
   {
    "type": "identity",
@@ -41620,6 +41620,416 @@
    "modified": "2026-11-21T00:00:00.000Z",
    "relationship_type": "indicates",
    "source_ref": "indicator--db358295-7c8d-563b-a4c0-6a5dd0c98aee",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e7db887e-524c-5bf5-b8aa-b37283bf4f4d",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ user_agent: clpz-s6-tools",
+   "description": "Automated gateway and proxy interaction agent of the CLPZ kit. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'clpz-s6-tools']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--a7ede1ca-16b0-557d-b70a-d40192d42d9d",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e7db887e-524c-5bf5-b8aa-b37283bf4f4d",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--781fedc6-c307-5f4d-9d62-20daab3543e6",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ user_agent: clpz-s9",
+   "description": "Targeted administrative interface probe agent of the CLPZ kit. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[network-traffic:extensions.'http-request-ext'.request_header.'User-Agent' = 'clpz-s9']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--9763a5ae-f18e-5416-a54a-6d18b7155b55",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--781fedc6-c307-5f4d-9d62-20daab3543e6",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--ae114a84-18ae-5eaa-9919-6588806516fb",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ uri_string: /zqwscnh",
+   "description": "Planted backdoor route on the API gateway connecting directly to internal CICS/mainframe services. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[url:value LIKE '%/zqwscnh%']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--19dc8de4-4234-55e0-82b0-637a1eebc160",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--ae114a84-18ae-5eaa-9919-6588806516fb",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--9e06ec13-7fdb-5556-ae43-a1375a7aff57",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ uri_string: /clpz-s6-raw",
+   "description": "Planted route on the API gateway running a raw TCP/TLS socket relay plugin in Lua. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[url:value LIKE '%/clpz-s6-raw%']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--6d5b1c25-3fbc-5e9a-91ca-1924bb7d5d0f",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--9e06ec13-7fdb-5556-ae43-a1375a7aff57",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--de5219da-24f7-5877-8426-ce62a22f8bdb",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ uri_string: /clpz-s6-wsraw",
+   "description": "Planted route on the API gateway executing automated raw HTTP path forwarding in Lua. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[url:value LIKE '%/clpz-s6-wsraw%']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--d7b3dcfc-9c84-5db1-bda1-017054a38358",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--de5219da-24f7-5877-8426-ce62a22f8bdb",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d6cbc73e-2c87-5975-8ea7-fc118c42d6ec",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ uri_string: /clpz-ajp-91",
+   "description": "Planted route on the API gateway injecting raw binary AJP13 frames into application servers. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[url:value LIKE '%/clpz-ajp-91%']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--26a983ef-9564-5b3b-a0dc-52ddb0fff7ac",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d6cbc73e-2c87-5975-8ea7-fc118c42d6ec",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--5929b84d-0d4d-51cb-9bc9-a4ee60ff7de9",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ uri_string: /clpz-ajp-92",
+   "description": "Planted route on the API gateway injecting raw binary AJP13 frames into application servers. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[url:value LIKE '%/clpz-ajp-92%']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--0d7350e0-bb03-5533-973a-6031d0b65f4c",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--5929b84d-0d4d-51cb-9bc9-a4ee60ff7de9",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--c261120f-aaa8-5f50-b896-7d5b8f79a837",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ file_path: /etc/sudoers.d/zz-clpz",
+   "description": "Sudoers file planted by the kit granting passwordless root execution to the postgres account. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[directory:path = '/etc/sudoers.d/zz-clpz']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--af022637-5cf1-59e5-9f43-a6ef5085a10a",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--c261120f-aaa8-5f50-b896-7d5b8f79a837",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--4d716e72-af99-5a42-9575-a811e13dd59c",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ ipv4: 191.5.126.28",
+   "description": "High-volume source of automated proxy traffic and mTLS authentication attempts (Claro Brasil). Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '191.5.126.28']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ],
+   "valid_until": "2027-06-21T00:00:00Z"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--8c8e26c1-35e9-591b-ab4e-12eef2aa17ae",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--4d716e72-af99-5a42-9575-a811e13dd59c",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--e95d22a0-1e21-564e-a9a6-a1bd6c8a5cf3",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ ipv4: 176.111.37.5",
+   "description": "Source of automated proxy requests and gateway routing probes (HostRoyale). Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '176.111.37.5']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ],
+   "valid_until": "2027-06-21T00:00:00Z"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--70eeba8f-4f7a-5f85-86f6-9ae553f518c2",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--e95d22a0-1e21-564e-a9a6-a1bd6c8a5cf3",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--6eb39b01-50ef-5fd6-b7d4-a0c21492e28e",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ ipv4: 192.111.129.145",
+   "description": "Source of automated API documentation and data source discovery probes (ColoCrossing). Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '192.111.129.145']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ],
+   "valid_until": "2027-06-21T00:00:00Z"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--28b78932-64cb-5a2d-86bf-7e4fb2a6c5f7",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--6eb39b01-50ef-5fd6-b7d4-a0c21492e28e",
    "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
   }
  ]

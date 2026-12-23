@@ -15,6 +15,8 @@ The kit names its own tools in its user agents. Two families were seen: uppercas
 | `clpz-diag/1` | Diagnostics, sent while reconfiguring the gateway | Gateway admin logs |
 | `clpz-limpeza/1.0` | Cleanup or reset stage (*limpeza* is Portuguese for cleaning) | Gateway admin logs |
 | `clpz-estado/1.0` | State check (*estado* is Portuguese for state) | Gateway admin logs |
+| `clpz-s6-tools` | Automated gateway/proxy interaction and Lua socket driver | Proxy, gateway, and SIEM logs |
+| `clpz-s9` | Targeted administrative and application probing agent | Proxy and web server logs |
 | `clpz-<target>/1.0` | Target-named lowercase variant; exact string withheld as above | Gateway admin logs |
 | `medicao` | Bare word, Portuguese for measurement; *not in the CSV*, count it only next to other signs | Gateway admin logs |
 | `python-requests/2.32.3` | Stock library user agent used by its probes; *not in the CSV* | Web server logs |
@@ -27,6 +29,8 @@ The kit names its own tools in its user agents. Two families were seen: uppercas
 | `/clpz-probe`, `/clpz-probe-x` | Probe paths requested when calibrating a planted route | Web and proxy logs |
 | `X-CLPZ-R142` header | Canary of the kit's gateway configuration driver; numbered experiment tag | Web and proxy logs |
 | `X-CLPZ-EL` header | Carries the kit's Expression-Language injection probes against JSF applications | Web and proxy logs |
+| `X-Clpz-Up` header | Injected by serverless Lua plugins to rewrite upstream 401/403 status codes to 299 | Web and proxy logs |
+| `?h=<ip>&p=<port>&breq=<b64>` | Query structure of the kit's raw TCP/TLS socket relay Lua plugin (`clpz-s6-raw`) | Gateway logs |
 | `?h=<ip>&p=<port>&path=` | Query shape of a relay route the kit planted, used as a server-side request probe; *not in the CSV*, the parameter names are generic | Gateway logs |
 
 ## Gateway artifacts
@@ -37,6 +41,10 @@ The kit persisted by importing a declarative config into the API gateway's expos
 |---|---|---|
 | `clpzdecla1b2c3d4e5f60718` | Multipart boundary of the config-import POST | Gateway admin logs |
 | `clpz-r1046-ws` | Route planted to reach an internal web service; used for exfiltration | Gateway admin logs, web logs |
+| `clpz-s6-raw`, `clpz-s6-wsraw` | Routes planted with Lua socket plugins for arbitrary raw TCP/TLS injection | Gateway admin logs, proxy logs |
+| `clpz-ajp-91`, `clpz-ajp-92` | Routes planted for direct binary AJP13 packet injection on port 8009 | Gateway admin logs |
+| `zqwscnh`, `zqx86` | Backdoor routes using the `zq` prefix to access internal mainframe/services | Gateway admin logs |
+| `pwn-lua`, `pwn-scan`, `pwn-tcp` | Serverless Lua plugins for PostgreSQL queries and network scans | Gateway config |
 | `clpz-waf-probe` | Route planted to test what the web application firewall passes | Gateway config |
 | `clpz-http`, `clpz-mtls` | Relay routes (plain HTTP, mutual TLS) | Gateway config |
 | `clpz-int80`, `clpz-int443` | Relay routes to internal services on ports 80 and 443; *not in the CSV* | Gateway config |
@@ -51,6 +59,10 @@ The kit persisted by importing a declarative config into the API gateway's expos
 | `clpz_svc` | Database role the kit created on the database host | Database host |
 | `/tmp/clpz_tar` | Directory the kit used to package data before exfiltration | Database host |
 | `clpz_<hex>.out` (example: `clpz_83921179f2.out`) | Numbered output files of the kit's commands | Database host |
+| `clpz_cmd_*`, `e02_cmd`..`e15_cmd`, `s4z_cmd` | Database tables created to stage command execution output via `COPY FROM PROGRAM` | Database host |
+| `/etc/sudoers.d/zz-clpz` | Sudoers persistence granting passwordless root execution (`postgres ALL=(ALL) NOPASSWD: ALL`) | Linux hosts |
+| `ip netns exec <ns> <cmd>` | Network namespace execution used for privilege escalation and sudo jailbreak | Linux audit logs |
+| `system.run[echo CLPZ...]` | Zabbix Agent (port 10050) remote command execution probe | Host and network logs |
 | `.clpzbkp` suffix (example: `rsyncd.conf.clpzbkp`) | Backup the kit makes of a file before changing it | Database host |
 | `PrivEsc@9xKm2!` | Marker password the kit submits in its automated login tests; operator-chosen | Application logs |
 | `nameless` | Argument in bursts of `su - postgres` invocations while the kit worked; *not in the CSV*, an English word — use it to link auth-log bursts to the kit, not to alert | Host auth logs |
@@ -71,5 +83,8 @@ These have no single string, and they are what survives a rename:
 
 - Heartbeat automation: the kit's logins arrive on a short, steady interval (about one per two minutes per worker) for hours.
 - Address rotation: the same tool markers appear from many addresses across hosting providers in several countries, with Brazilian residential ISPs in the mix.
+- Grafana SSRF Pivoting: programmatic creation of proxy HTTP Data Sources (`POST /api/datasources`) with UIDs (`eg7oalgq2uuioc`, `fg7pqixygnhfkb`, `zz-i990-*`) targeting `http://localhost:8001/` (Admin API) and internal networks to bypass boundary firewalls via `/api/datasources/proxy/...`.
+- Raw Protocol Injection: direct binary framing of protocols like AJP13 (`ajp.py` on port 8009) and Zabbix Agent protocol (`zbxp.py` on port 10050) from compromised gateway hosts.
+- Sudo Jailbreak via Linux Network Namespaces: abusing permitted `/sbin/ip` binary to spawn root shells via `/sbin/ip netns add/exec`.
 - Calibration before use: probe names that cannot exist, then the real requests; a 404-matrix sweep before exploitation.
 - Config-import persistence: one external address POSTing a declarative config to a gateway admin API, receiving 201, after which new routes exist.

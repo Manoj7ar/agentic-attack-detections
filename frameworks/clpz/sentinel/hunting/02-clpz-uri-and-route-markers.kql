@@ -12,11 +12,11 @@
 let Window = 30d;
 union isfuzzy=true
     (W3CIISLog | where TimeGenerated > ago(Window)
-        | where csUriQuery has "clpzhost=" or csUriStem has "/clpz-"
+        | where csUriQuery has_any ("clpzhost=", "breq=") or csUriStem has_any ("/clpz-", "/zqwscnh", "/zqx86", "/pwn-lua", "/pwn-scan", "/pwn-tcp", "/pwn-log")
         | summarize Requests=count(), Samples=make_set(strcat(csUriStem, "?", csUriQuery), 10), Timestamp=min(TimeGenerated) by Src=cIP, Target=csHost
         | project Timestamp, Source="W3CIISLog", Src, Target, Signal="CLPZ URI marker", Detail=strcat(Requests, " requests, ", tostring(Samples))),
     (CommonSecurityLog | where TimeGenerated > ago(Window)
-        | where RequestURL has "clpzhost=" or RequestURL has "/clpz-"
+        | where RequestURL has_any ("clpzhost=", "breq=", "/clpz-", "/zqwscnh", "/zqx86", "/pwn-lua", "/pwn-scan", "/pwn-tcp", "/pwn-log")
         | summarize Requests=count(), Samples=make_set(RequestURL, 10), Timestamp=min(TimeGenerated) by Src=SourceIP, Target=DestinationHostName
         | project Timestamp, Source="CommonSecurityLog", Src, Target, Signal="CLPZ URI marker", Detail=strcat(Requests, " requests, ", tostring(Samples)))
 | order by Timestamp desc

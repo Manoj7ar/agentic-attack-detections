@@ -4,3 +4,5 @@ CLPZ-PROF/1.0
 clpz-diag/1
 clpz-estado/1.0
 clpz-limpeza/1.0
+clpz-s6-tools
+clpz-s9
