@@ -1,6 +1,6 @@
 {
  "type": "bundle",
- "id": "bundle--6ed1036d-663b-59ed-9f7f-2f6657f4ccd6",
+ "id": "bundle--2368ac2b-aa82-5bf2-96af-04268ee1dc17",
  "objects": [
   {
    "type": "identity",
@@ -42030,6 +42030,119 @@
    "modified": "2026-11-21T00:00:00.000Z",
    "relationship_type": "indicates",
    "source_ref": "indicator--6eb39b01-50ef-5fd6-b7d4-a0c21492e28e",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--d781d489-3132-5a65-8e4a-3f4cabf4b14b",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ ipv4: 171.25.193.36",
+   "description": "Source of automated PostgreSQL connector queries via pwn-lua and log collection via pwn-log. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '171.25.193.36']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ],
+   "valid_until": "2027-06-21T00:00:00Z"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--e93d4529-82f3-50c5-8fac-983c05672d2b",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--d781d489-3132-5a65-8e4a-3f4cabf4b14b",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--115d2f75-e2ae-5006-8650-508ad8198ee6",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ ipv4: 185.246.188.74",
+   "description": "High-volume source of automated POST requests and gateway probes. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[ipv4-addr:value = '185.246.188.74']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ],
+   "valid_until": "2027-06-21T00:00:00Z"
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--00772a54-c16f-53de-975f-923cc8e86675",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--115d2f75-e2ae-5006-8650-508ad8198ee6",
+   "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
+  },
+  {
+   "type": "indicator",
+   "spec_version": "2.1",
+   "id": "indicator--b55037a4-e5e5-55da-973c-f5c73f5c115c",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "created_by_ref": "identity--cfb32124-d0d1-5d3a-8537-b5b8d8c30a0d",
+   "name": "CLPZ uri_string: /pwn-log",
+   "description": "Planted backdoor route on the API gateway used for log interception and exfiltration. Reported by Private incident response.",
+   "indicator_types": [
+    "malicious-activity"
+   ],
+   "pattern": "[url:value LIKE '%/pwn-log%']",
+   "pattern_type": "stix",
+   "valid_from": "2026-12-23T00:00:00Z",
+   "confidence": 85,
+   "labels": [
+    "clpz",
+    "high"
+   ],
+   "external_references": [
+    {
+     "source_name": "Private incident response",
+     "url": "https://github.com/ThreatDefence/agentic-attack-detections"
+    }
+   ]
+  },
+  {
+   "type": "relationship",
+   "spec_version": "2.1",
+   "id": "relationship--3f9bf876-8b2a-5f55-88bf-d3e569ed3c8b",
+   "created": "2026-11-21T00:00:00.000Z",
+   "modified": "2026-11-21T00:00:00.000Z",
+   "relationship_type": "indicates",
+   "source_ref": "indicator--b55037a4-e5e5-55da-973c-f5c73f5c115c",
    "target_ref": "tool--31088d5c-8363-5b8c-be33-f7d64073c0d6"
   }
  ]

@@ -29,3 +29,5 @@ clpz-s9	Intel::SOFTWARE	threatdefence-clpz	CLPZ high: Targeted administrative in
 191.5.126.28	Intel::ADDR	threatdefence-clpz	CLPZ high: High-volume source of automated proxy traffic and mTLS authentication attempts (Claro Brasil) (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
 176.111.37.5	Intel::ADDR	threatdefence-clpz	CLPZ high: Source of automated proxy requests and gateway routing probes (HostRoyale) (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
 192.111.129.145	Intel::ADDR	threatdefence-clpz	CLPZ high: Source of automated API documentation and data source discovery probes (ColoCrossing) (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
+171.25.193.36	Intel::ADDR	threatdefence-clpz	CLPZ high: Source of automated PostgreSQL connector queries via pwn-lua and log collection via pwn-log (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
+185.246.188.74	Intel::ADDR	threatdefence-clpz	CLPZ high: High-volume source of automated POST requests and gateway probes (CLPZ operators)	https://github.com/ThreatDefence/agentic-attack-detections
