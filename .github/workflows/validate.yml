@@ -26,6 +26,8 @@ jobs:
         run: python3 -m unittest discover -s tests/elastic -p 'test_*.py' -v
       - name: Test the pipeline checks
         run: python3 -m unittest discover -s tests/pipeline -p 'test_*.py' -v
+      - name: Test the Splunk CIM field mapping
+        run: python3 -m unittest discover -s tests/splunk -p 'test_*.py' -v
       - name: Validate rules, queries and feeds
         run: python tools/validate.py
       - name: Check Sigma rules against test events
