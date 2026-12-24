@@ -145,6 +145,50 @@ class ActiveIndicatorTests(unittest.TestCase):
         self.assertNotIn(row["value"], self.output("feeds/domains.txt"))
         self.assertIn("low:", self.output("frameworks/artex/zeek/intel/artex.intel"))
 
+    def test_stix_like_treats_underscore_as_a_literal(self):
+        # STIX LIKE uses _ as a single-character wildcard. File names and URI fragments in the
+        # indicators often contain underscores, so those must be escaped or the pattern matches
+        # names such as hexstrikeXserver.py.
+        rows = [
+            record("hexstrike_server.py", kind="file_name"),
+            record("zzz_nonexistent_abc.txt", kind="uri_string"),
+            record("clpz_svc", kind="account_name"),
+            record("Set-Cookie:%20pwn=1", kind="uri_string"),
+            record("plain.php", kind="file_name"),
+        ]
+        feeds.stix(rows)
+        bundle = json.loads(self.output("feeds/stix2.1-bundle.json"))
+        patterns = {o["pattern"] for o in bundle["objects"] if o["type"] == "indicator"}
+        self.assertEqual(patterns, {
+            r"[file:name LIKE 'hexstrike\_server.py%']",
+            r"[url:value LIKE '%zzz\_nonexistent\_abc.txt%']",
+            r"[user-account:account_login LIKE '%clpz\_svc%']",
+            r"[url:value LIKE '%Set-Cookie:\%20pwn=1%']",
+            r"[file:name LIKE 'plain.php%']",
+        })
+
+    def test_committed_stix_like_patterns_escape_underscores(self):
+        bundle = json.loads((self.original_root / "feeds" / "stix2.1-bundle.json").read_text(encoding="utf-8"))
+        bad = []
+        for obj in bundle["objects"]:
+            if obj.get("type") != "indicator" or " LIKE '" not in obj.get("pattern", ""):
+                continue
+            literal = obj["pattern"].split(" LIKE '", 1)[1][:-2]
+            i = 0
+            while i < len(literal):
+                if literal[i] == "\\":
+                    i += 2
+                    continue
+                if literal[i] in "_%":
+                    # uri_string and account_name patterns wrap the value in % wildcards
+                    if literal[i] == "%" and i in (0, len(literal) - 1):
+                        i += 1
+                        continue
+                    bad.append(obj["pattern"])
+                    break
+                i += 1
+        self.assertEqual(bad, [], "STIX LIKE patterns must escape _ and % in indicator values")
+
     def test_stix_validity_ends_after_it_starts(self):
         # STIX 2.1 requires valid_until later than valid_from. An address can expire before it is reported (VPN exits
         # used on two days and published days later); its validity then ends on the review date, as in the feeds.

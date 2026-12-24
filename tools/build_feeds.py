@@ -582,8 +582,18 @@ def sid_for(kind, value):
     return f"{kind}--{uuid.uuid5(NS, kind + ':' + value)}"
 
 
+def stix_escape(value):
+    return value.replace("\\", "\\\\").replace("'", "\\'")
+
+
+def stix_like_escape(value):
+    """Escape a literal for STIX LIKE. _ and % are wildcards unless they are escaped."""
+    return stix_escape(value).replace("%", "\\%").replace("_", "\\_")
+
+
 def stix_pattern(r):
-    v = r["value"].replace("\\", "\\\\").replace("'", "\\'")
+    v = stix_escape(r["value"])
+    like = stix_like_escape(r["value"])
     return {
         "ipv4": f"[ipv4-addr:value = '{v}']",
         "domain": f"[domain-name:value = '{v}']",
@@ -591,11 +601,11 @@ def stix_pattern(r):
         "ipv6": f"[ipv6-addr:value = '{v}']",
         "sha256": f"[file:hashes.'SHA-256' = '{v}']",
         "md5": f"[file:hashes.MD5 = '{v.lower()}']",
-        "file_name": f"[file:name LIKE '{v}%']",
+        "file_name": f"[file:name LIKE '{like}%']",
         "file_path": f"[directory:path = '{v}']",
-        "uri_string": f"[url:value LIKE '%{v}%']",
+        "uri_string": f"[url:value LIKE '%{like}%']",
         "url": f"[url:value = '{v}']",
-        "account_name": f"[user-account:account_login LIKE '%{v}%']",
+        "account_name": f"[user-account:account_login LIKE '%{like}%']",
     }.get(r["type"])
 
 
