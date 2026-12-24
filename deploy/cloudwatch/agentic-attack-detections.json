@@ -2526,7 +2526,7 @@
    "Type": "AWS::Logs::QueryDefinition",
    "Properties": {
     "Name": "agentic-attack-detections/artex/ARTEX Probe Marker in HTTP Request (WAF)",
-    "QueryString": "# Log: AWS WAF logs (an aws-waf-logs-* log group)\nfilter (@message like /(?i)\"headers\":\\s*\\[[^\\]]*X-ARTX-KEY/ or httpRequest.args like /(?i)(?:ARTEX_WRITE_PROBE|ARTX_PERSIST_OK|artex_control_marker_zz9q|ARTEX-PROBE-|artex-probe-)/)\n| display @timestamp, @logStream, httpRequest.clientIp, action, httpRequest.httpMethod, httpRequest.uri, httpRequest.args, terminatingRuleId, @message\n| sort @timestamp desc\n| limit 1000",
+    "QueryString": "# Log: AWS WAF logs (an aws-waf-logs-* log group)\nfilter (@message like /(?i)\"headers\":\\s*\\[(?:[^\"\\]]|\"(?:\\\\.|[^\"\\\\])*\")*?(?:\"(?:\\\\.|[^\"\\\\])*)?X-ARTX-KEY/ or httpRequest.args like /(?i)(?:ARTEX_WRITE_PROBE|ARTX_PERSIST_OK|artex_control_marker_zz9q|ARTEX-PROBE-|artex-probe-)/)\n| display @timestamp, @logStream, httpRequest.clientIp, action, httpRequest.httpMethod, httpRequest.uri, httpRequest.args, terminatingRuleId, @message\n| sort @timestamp desc\n| limit 1000",
     "LogGroupNames": {
      "Fn::If": [
       "HasWafLogGroup",
