@@ -435,6 +435,27 @@ def sigma_tests_rel(path):
     raise ValueError(path)
 
 
+def check_waf_header_after_bracket():
+    """A "]" in an earlier WAF header value must not hide a later cs-headers match."""
+    got = generated("cloudwatch_insights_waf", "artex/web/web_artex_probe_header")
+    if got is None:
+        fail("cloudwatch_insights_waf artex/web/web_artex_probe_header: query was not generated")
+        return
+    text, _ = got
+    hit = json.dumps({"httpRequest": {"headers": [
+        {"name": "User-Agent", "value": "Mozilla/5.0 [en]"},
+        {"name": "X-ARTX-KEY", "value": "1"},
+    ], "uri": "/api/v1/users", "args": ""}}, separators=(",", ":"))
+    miss = json.dumps({"httpRequest": {"headers": [
+        {"name": "User-Agent", "value": "Mozilla/5.0 [en]"},
+        {"name": "Accept", "value": "*/*"},
+    ], "uri": "/api/v1/users", "args": ""}}, separators=(",", ":"))
+    if not insights_offline(text, hit):
+        fail("cloudwatch_insights_waf artex/web/web_artex_probe_header: missed X-ARTX-KEY after a ']' in the user agent\n    " + hit)
+    if insights_offline(text, miss):
+        fail("cloudwatch_insights_waf artex/web/web_artex_probe_header: matched a user agent with ']' and no X-ARTX-KEY\n    " + miss)
+
+
 def check_all_parse():
     """Every generated file must parse with the offline evaluator, fixtures or not."""
     n = 0
@@ -618,6 +639,7 @@ def main():
     args = ap.parse_args()
 
     parsed = check_all_parse()
+    check_waf_header_after_bracket()
     jobs = collect()
     events, covered, lost = offline(jobs)
     print(f"{parsed} generated CloudWatch files parsed, {len(jobs)} with test events, {events} events checked offline")

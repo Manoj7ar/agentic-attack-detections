@@ -94,7 +94,9 @@ TARGETS = {
                    "cs-user-agent": ("message", waf_header("user-agent")),
                    "cs-referer": ("message", waf_header("referer")),
                    "cs-host": ("message", waf_header("host")),
-                   "cs-headers": ("message_any", r'"headers":\s*\[[^\]]*')},
+                   # Stay inside the headers array, but a "]" inside a quoted header value is not the end of the array.
+                   "cs-headers": ("message_any",
+                                  r'"headers":\s*\[(?:[^"\]]|"(?:\\.|[^"\\])*")*?(?:"(?:\\.|[^"\\])*)?')},
         "show": ["httpRequest.clientIp", "action", "httpRequest.httpMethod", "httpRequest.uri", "httpRequest.args",
                  "terminatingRuleId"],
     },
