@@ -32,16 +32,20 @@ export {
     };
 
     ## User agents that name ARTEX, its forks and renamed builds. The name is the indicator, so case is ignored:
-    ## ARTEX-PENTEST/1.0 and ScopeWeaver/1.0 match. "artex/1.0" must start the string or follow a character that
-    ## is not a letter or digit, so a longer word that ends in "artex" does not match.
+    ## ARTEX-PENTEST/1.0 and ScopeWeaver/1.0 match. An artex token must start the string or follow a character that
+    ## is not a letter or digit, so a longer product name such as smartex-agent/2.0 does not match.
     const user_agents: pattern =
-        /(?i:artex-(readonly|pentest|audit|verify|spawn|enrich)\/)/ |
-        /(?i:artex-worker\/)/ | /(?i:artex-i21861-canary)/ | /(?i:artex-canary-)/ |
-        /(?i:artex-agent)/ | /(?i:artex-judge-)/ | /(?i:artex-auth-pentest)/ |
-        /(?i:Mozilla\/5\.0 \(ARTEX\))/ | /(?i:artexverify\/)/ |
+        /(^|[^A-Za-z0-9])(?i:artex-(readonly|pentest|audit|verify|spawn|enrich)\/)/ |
+        /(^|[^A-Za-z0-9])(?i:artex-worker\/)/ |
+        /(^|[^A-Za-z0-9])(?i:artex-i21861-canary)([^A-Za-z0-9]|$)/ |
+        /(^|[^A-Za-z0-9])(?i:artex-canary-)/ |
+        /(^|[^A-Za-z0-9])(?i:artex-agent)([^A-Za-z0-9]|$)/ |
+        /(^|[^A-Za-z0-9])(?i:artex-judge-)/ |
+        /(^|[^A-Za-z0-9])(?i:artex-auth-pentest)([^A-Za-z0-9]|$)/ |
+        /(?i:Mozilla\/5\.0 \(ARTEX\))/ | /(^|[^A-Za-z0-9])(?i:artexverify\/)/ |
         /^(?i:artex\/1\.0)/ | /(?i:[^a-z0-9]artex\/1\.0)/ |
         /(?i:scopeweaver)/ | /(?i:spa-api-recon)/ |
-        /(?i:artex-recon)/ &redef;
+        /(^|[^A-Za-z0-9])(?i:artex-recon)([^A-Za-z0-9]|$)/ &redef;
 
     ## User agents where the case is the indicator, matched exactly. "ARTeX" was seen on its own and in
     ## "ARTeX-authorized-pentest"; with case ignored, "artex" is inside ordinary words such as SmartExplorer.
