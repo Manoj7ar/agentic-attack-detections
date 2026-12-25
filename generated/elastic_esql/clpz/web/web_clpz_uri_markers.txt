@@ -1,3 +1,3 @@
 # CLPZ Kit URI Markers in Web Server Logs
 # Sigma id a2846ee1-3d62-5d12-a476-624ef4e4428e, pipeline ecs
-from * metadata _id, _index, _version | where url.query like "*clpzhost=*" or url.path like "*/clpz-*"
+from * metadata _id, _index, _version | where url.query like "*clpzhost=*" or url.query like "*h=*" and url.query like "*&p=*" and url.query like "*&breq=*" or url.path like "*/clpz-*" or url.path like "*/zqwscnh*" or url.path like "*/zqx86*" or url.path like "*/pwn-lua*" or url.path like "*/pwn-scan*" or url.path like "*/pwn-tcp*" or url.path like "*/pwn-log*"

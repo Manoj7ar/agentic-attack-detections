@@ -184,3 +184,5 @@ match,value,type,confidence,framework,actor,source,review_by
 *Claude-User (claude-code/99.0.0; +https://github.com/clpzbug/clpzcode)*,Claude-User (claude-code/99.0.0; +https://github.com/clpzbug/clpzcode),user_agent,high,clpz,CLPZ operators,ThreatDefence review of the clpzcode source code,
 *mergen*,mergen,user_agent,high,mergen,Mergen operators,ThreatDefence review of the Mergen source code,
 *mergen/*,mergen/,user_agent,high,mergen,Mergen operators,ThreatDefence review of the Mergen source code,
+*clpz-s6-tools*,clpz-s6-tools,user_agent,high,clpz,CLPZ operators,Private incident response,
+*clpz-s9*,clpz-s9,user_agent,high,clpz,CLPZ operators,Private incident response,

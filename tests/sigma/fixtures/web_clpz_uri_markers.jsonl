@@ -1,3 +1,7 @@
 {"name": "the login automation tag", "expected": true, "event": {"cs-uri-stem": "/login", "cs-uri-query": "clpzhost=portal", "cs-user-agent": "python-requests/2.32.3"}}
 {"name": "a planted route in use", "expected": true, "event": {"cs-uri-stem": "/clpz-r1046-ws/api/export", "cs-uri-query": "-", "cs-user-agent": "python-requests/2.32.3"}}
 {"name": "near miss: a path that only contains clpz", "expected": false, "event": {"cs-uri-stem": "/static/clpz.png", "cs-uri-query": "-", "cs-user-agent": "Mozilla/5.0"}}
+{"name": "a planted route without the kit's name", "expected": true, "event": {"cs-uri-stem": "/pwn-log", "cs-uri-query": "-", "cs-user-agent": "python-requests/2.32.3"}}
+{"name": "the raw socket relay query on a renamed route", "expected": true, "event": {"cs-uri-stem": "/relay", "cs-uri-query": "h=10.0.0.5&p=8009&breq=EjQ=", "cs-user-agent": "python-requests/2.32.3"}}
+{"name": "near miss: a parameter that only ends in breq", "expected": false, "event": {"cs-uri-stem": "/orders", "cs-uri-query": "h=1&p=2&subreq=7", "cs-user-agent": "Mozilla/5.0"}}
+{"name": "near miss: breq without the relay's host and port", "expected": false, "event": {"cs-uri-stem": "/orders", "cs-uri-query": "id=4&breq=7", "cs-user-agent": "Mozilla/5.0"}}
