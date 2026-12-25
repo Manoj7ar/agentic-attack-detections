@@ -115,7 +115,7 @@ def check_elastic():
         body = [l for l in p.read_text(encoding="utf-8").splitlines() if l.strip() and not l.startswith("//")]
         if not body or not body[0].upper().startswith("FROM"):
             err(f"{p.name}: ES|QL must start with FROM")
-    sigma_fields = re.compile(r"(?<![\w.-])(QueryName|TargetFilename|c-uri|cs-uri-query|cs-uri-stem|c-useragent|cs-user-agent|cs-host|cs-method|cs-referer|eventType|userIdentity\.(?:type|invokedBy|principalId)|client\.userAgent\.rawUserAgent)(?![\w.-])")
+    sigma_fields = re.compile(r"(?<![\w.-])(QueryName|TargetFilename|c-uri|cs-uri-query|cs-uri-stem|c-useragent|cs-user-agent|cs-host|cs-method|cs-referer|eventType|userIdentity\.(?:type|invokedBy|principalId)|client\.userAgent\.rawUserAgent|winlog\.event_data\.Details)(?![\w.-])")
     for p in sorted(ROOT.glob("generated/elastic_*/**/*.txt")):
         query = "\n".join(l for l in p.read_text(encoding="utf-8").splitlines() if not l.startswith("#"))
         found = sorted(set(sigma_fields.findall(query)))

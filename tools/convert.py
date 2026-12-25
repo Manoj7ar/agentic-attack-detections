@@ -98,7 +98,11 @@ def ecs():
         for (product, service), fields in cloud_fields.items()] + [
         # ecs_windows leaves Computer as a winlog field; ECS and Elastic Defend carry the host in host.name.
         ProcessingItem(identifier="ecs_windows_host", transformation=FieldMappingTransformation({"winlog.event_data.Computer": "host.name"}),
-                       rule_conditions=[LogsourceCondition(product="windows")])])
+                       rule_conditions=[LogsourceCondition(product="windows")]),
+        # ecs_windows maps TargetObject to registry.path but leaves Details as a winlog field.
+        # Winlogbeat's Sysmon pipeline and Elastic Defend store the value in registry.data.strings.
+        ProcessingItem(identifier="ecs_windows_registry_details", transformation=FieldMappingTransformation({"winlog.event_data.Details": "registry.data.strings"}),
+                       rule_conditions=[LogsourceCondition(category="registry_set", product="windows")])])
     # Elasticsearch regexes and keyword fields differ from Sigma's: see elastic_values.py.
     from sigma.processing.conditions import IncludeFieldCondition
     from elastic_values import HOST_FIELDS, CaseFoldTransformation, LuceneRegexTransformation
