@@ -11,8 +11,8 @@ import unittest
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "tools"))
-from elastic_values import folded_regex, lucene_regex  # noqa: E402
-from sigma.types import SigmaString  # noqa: E402
+from elastic_values import folded_regex, lucene_regex, request_parameter_regex  # noqa: E402
+from sigma.types import SigmaBool, SigmaRegularExpression, SigmaString  # noqa: E402
 
 CASES = [
     (r"^/(api/)?nx-[0-9a-f]{16}$", ["/nx-0123456789abcdef", "/api/nx-0123456789abcdef"],
@@ -73,6 +73,36 @@ class FoldedHostNames(unittest.TestCase):
             self.assertTrue(re.fullmatch(lucene, value), lucene)
         for value in ("artex.lol", "a.artexalol", "a.artex.lol.example"):
             self.assertFalse(re.fullmatch(lucene, value), lucene)
+
+
+class RequestParameters(unittest.TestCase):
+    """The AWS integration stores requestParameters as one string, {name=value, other={name=value}}."""
+
+    CASES = [
+        ("attribute", SigmaString("userData"),
+         ["{attribute=userData}", "{instanceId=i-1, attribute=userData, value=x}", "{attribute=USERDATA}"],
+         ["{attribute=userDataX}", "{myattribute=userData}", "{attribute=instanceType, value=userData}"]),
+        ("roleArn", SigmaString("*AdminRole*"),
+         ["{roleArn=arn:aws:iam::111122223333:role/AdminRole, roleSessionName=x}", "{roleArn=AdminRole}"],
+         ["{roleArn=arn:aws:iam::111122223333:role/reader, roleSessionName=AdminRole}"]),
+        ("network.public.value", SigmaBool(True),
+         ["{network={public={value=true}}, id=1}", "{network={id=1, public={value=true}}}"],
+         ["{network={public={value=false}}}", "{public={value=true}}", "{network={public={}}, value=true}"]),
+        ("x-amz-acl", SigmaString("public-read"),
+         ["{x-amz-acl=public-read}", "{x-amz-acl=[public-read]}", "{x-amz-acl=[private, public-read], key=a}"],
+         ["{x-amz-acl=public-read-write}", "{x-amz-acl=[private], key=public-read}"]),
+        ("profile.name", SigmaRegularExpression(lucene_regex(r"^adm\d$")),
+         ["{profile={name=adm1}}", "{profile={arn=a, name=adm2}, minCount=1}"], ["{profile={name=adm12}}", "{name=adm1}"]),
+        ("userData", None, ["{userData=<sensitiveDataRemoved>}", "{instanceId=i-1, userData=x}"],
+         ["{attribute=userData}", "{instanceId=i-1}"]),
+    ]
+
+    def test_finds_the_parameter(self):
+        for name, value, hits, misses in self.CASES:
+            regex = request_parameter_regex(name, value)
+            for text in hits + misses:
+                with self.subTest(name=name, text=text):
+                    self.assertEqual(bool(re.fullmatch(regex, text)), text in hits, regex)
 
 
 if __name__ == "__main__":

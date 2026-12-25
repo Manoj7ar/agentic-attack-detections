@@ -247,12 +247,36 @@ def ensure_template(es):
         es.call("POST", f"/{DATA_STREAM}/_rollover")  # a stream made before the template: new events go to a new index
 
 
+def request_parameters(event):
+    """The event's requestParameters.* fields as the AWS integration stores them: one string, {name=value, a={b=value}}."""
+    tree = {}
+    for key, value in event.items():
+        if key.startswith("requestParameters."):
+            *parents, name = key.split(".")[1:]
+            node = tree
+            for part in parents:
+                node = node.setdefault(part, {})
+            node[name] = value
+
+    def text(v):
+        if isinstance(v, dict):
+            return "{" + ", ".join(f"{k}={text(x)}" for k, x in v.items()) + "}"
+        if isinstance(v, list):
+            return "[" + ", ".join(map(text, v)) + "]"
+        return str(v).lower() if isinstance(v, bool) else str(v)
+
+    return text(tree) if tree else None
+
+
 def ecs_event(event, fields, category, case, stamp):
     doc = {"@timestamp": stamp, "event": {"ingested": stamp}, "labels": {"aad_case": case}, "host": {"name": "aad-test-host"}}
     if category in CATEGORY:
         doc["event"].update(category=CATEGORY[category][0], type=CATEGORY[category][1])
     for k, v in event.items():
-        put(doc, fields.get(k, k).removesuffix(".caseless"), v)
+        if not k.startswith("requestParameters."):
+            put(doc, fields.get(k, k).removesuffix(".caseless"), v)
+    if parameters := request_parameters(event):
+        put(doc, "aws.cloudtrail.request_parameters", parameters)
     return doc
 
 

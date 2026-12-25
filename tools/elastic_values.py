@@ -1,17 +1,22 @@
 """Make Sigma values match in Elasticsearch the way Sigma means them.
 
-Two gaps between Sigma and Elasticsearch, closed for the ECS pipeline in convert.py (Lucene and ES|QL):
+Three gaps between Sigma and Elasticsearch, closed for the ECS pipeline in convert.py (Lucene and ES|QL):
 
 - Regular expressions. Sigma regexes are Python-style searches: unanchored, with ^ and $ anchors and \\d, \\w and
   \\s classes (\\s becomes a space). Elasticsearch (query_string /re/ and ES|QL RLIKE) uses Lucene regexes, which must match the whole
   value and know none of those. lucene_regex() rewrites one into the other, or raises if it cannot do so faithfully.
 - Case. Sigma matches strings without regard to case; a keyword field in Elasticsearch does not. Host names are
   case-insensitive by definition and arrive in any case, so values on host name fields become case-folded regexes.
+- CloudTrail request parameters. Elastic's AWS integration writes them as one string, {name=value, other={name=value}},
+  so a test on requestParameters.<name> becomes a regex on that string. The integration's flattened copy keeps the names,
+  but Elasticsearch has no wildcard or regex search on it, and ES|QL cannot name its sub-fields.
 """
 from dataclasses import dataclass
 
-from sigma.processing.transformations.base import ValueTransformation
-from sigma.types import SigmaRegularExpression, SigmaRegularExpressionFlag, SigmaString, SpecialChars
+from sigma.processing.transformations.base import DetectionItemTransformation, ValueTransformation
+from sigma.rule import SigmaDetectionItem
+from sigma.types import (SigmaBool, SigmaNull, SigmaNumber, SigmaRegularExpression, SigmaRegularExpressionFlag, SigmaString,
+                         SpecialChars)
 
 # Host name fields after the ECS mapping: their values are matched without regard to case.
 HOST_FIELDS = ["dns.question.name", "url.domain", "destination.domain", "source.domain", "server.domain"]
@@ -212,18 +217,39 @@ def lucene_regex(regex, ignorecase=False):
     return "".join(t[1] for t in _join(parts))
 
 
-def folded_regex(value):
+def folded_regex(value, any_chars=".*"):
     """A Sigma string (with wildcards) -> a Lucene regex that matches it without regard to case."""
     out = ""
     for part in value.s:
         if part == SpecialChars.WILDCARD_MULTI:
-            out += ".*"
+            out += any_chars
         elif part == SpecialChars.WILDCARD_SINGLE:
             out += "."
         else:
             for ch in part:
                 out += "\\" + ch if ch in SPECIAL else _fold(ch)
     return out
+
+
+def request_parameter_regex(name, value):
+    """A Lucene regex for the integration's request parameter string that finds parameter `name` (dotted for a nested one)
+    with this Sigma value. None finds the parameter with any value. A value may be in a list: {x-amz-acl=[private]}."""
+    path = r"=\{([^{}]* )?".join("".join("\\" + ch if ch in SPECIAL else ch for ch in key) for key in name.split("."))
+    head = r".*[{ ]" + path + "="
+    if value is None:
+        return head + ".*"
+    if isinstance(value, SigmaString):
+        # Not .* for a wildcard: it would run on into the next parameter.
+        body = folded_regex(value, any_chars="[^,{}]*")
+    elif isinstance(value, SigmaBool):
+        body = str(value.boolean).lower()
+    elif isinstance(value, SigmaNumber):
+        body = str(value.number)
+    elif isinstance(value, SigmaRegularExpression):
+        body = f"({value.regexp})"  # LuceneRegexTransformation has rewritten it already
+    else:
+        raise ValueError(f"{type(value).__name__} on request parameter {name} has no Lucene equivalent")
+    return head + r"(\[([^\]]* )?)?" + body + r"[,}\]].*"
 
 
 @dataclass
@@ -243,3 +269,25 @@ class CaseFoldTransformation(ValueTransformation):
 
     def apply_value(self, field: str, val: SigmaString):
         return SigmaRegularExpression(folded_regex(val))
+
+
+@dataclass
+class RequestParametersTransformation(DetectionItemTransformation):
+    """Look for a CloudTrail request parameter in the one string the AWS integration keeps them in."""
+
+    PREFIX = "requestParameters."
+    FIELD = "aws.cloudtrail.request_parameters"
+
+    def apply_detection_item(self, detection_item: SigmaDetectionItem):
+        if not (detection_item.field or "").startswith(self.PREFIX):
+            return None
+        name = detection_item.field.removeprefix(self.PREFIX)
+        values = detection_item.value
+        if any(isinstance(v, SigmaNull) for v in values):
+            if len(values) > 1:
+                raise ValueError(f"null next to other values on {detection_item.field}")
+            detection_item.negated = not detection_item.negated
+            values = [None]
+        detection_item.field = self.FIELD
+        detection_item.value = [SigmaRegularExpression(request_parameter_regex(name, v)) for v in values]
+        return detection_item
