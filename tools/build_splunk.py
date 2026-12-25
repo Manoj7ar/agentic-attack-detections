@@ -137,7 +137,8 @@ CIM_FIELDS = {
     "proxy": {"c-uri": "url", "c-useragent": "http_user_agent", "cs-host": "url_domain", "cs-method": "http_method"},
     # Request headers are rarely a field in web server logs; a header marker is searched for in the whole event.
     "webserver": {"cs-uri-stem": "uri_path", "cs-uri-query": "uri_query", "cs-user-agent": "http_user_agent",
-                  "cs-method": "http_method", "cs-referer": "http_referrer", "cs-host": "url_domain", "cs-headers": "_raw"},
+                  "cs-method": "http_method", "cs-referer": "http_referrer", "cs-host": "url_domain",
+                  "cs-headers": "_raw", "sc-status": "status"},
 }
 SOURCE_MACRO = {"process_creation": "aad_process", "file_event": "aad_file", "registry_set": "aad_registry",
                 "dns_query": "aad_dns", "proxy": "aad_proxy", "webserver": "aad_web",
