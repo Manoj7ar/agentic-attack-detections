@@ -136,7 +136,7 @@ def check_elastic():
 
 
 def check_splunk():
-    sigma_fields = re.compile(r'(?<![\w.-])"?(QueryName|TargetFilename|c-uri|c-useragent|cs-host|cs-method|cs-referer|cs-uri-stem'
+    sigma_fields = re.compile(r'(?<![\w.-])"?(QueryName|TargetFilename|Image|c-uri|c-useragent|cs-host|cs-method|cs-referer|cs-uri-stem'
                               r'|cs-uri-query|cs-user-agent)"?(?=\s*(?:!?=|\sIN\s))')
     for p in sorted(ROOT.glob("frameworks/*/splunk/default/*.conf")) + sorted(ROOT.glob("deploy/splunk/*/default/*.conf")):
         cp = configparser.RawConfigParser(strict=False, interpolation=None)

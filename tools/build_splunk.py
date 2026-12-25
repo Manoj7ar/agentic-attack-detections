@@ -131,7 +131,7 @@ CIM_FIELDS = {
     "process_creation": {"CommandLine": "process", "Image": "process_path", "ParentImage": "parent_process_path",
                          "ParentCommandLine": "parent_process", "User": "user", "OriginalFileName": "original_file_name",
                          "CurrentDirectory": "process_current_directory"},
-    "file_event": {"TargetFilename": "file_path"},
+    "file_event": {"TargetFilename": "file_path", "Image": "image"},
     "registry_set": {"TargetObject": "registry_path", "Details": "registry_value_data"},
     "dns_query": {"QueryName": "query"},
     "proxy": {"c-uri": "url", "c-useragent": "http_user_agent", "cs-host": "url_domain", "cs-method": "http_method"},
