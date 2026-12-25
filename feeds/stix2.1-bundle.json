@@ -1,6 +1,6 @@
 {
  "type": "bundle",
- "id": "bundle--886872c9-bcbd-50a8-a454-4ab08a374069",
+ "id": "bundle--c2373c3b-d647-51cf-bd38-a0c395349a06",
  "objects": [
   {
    "type": "identity",
@@ -2939,7 +2939,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%zzz_nonexistent_abc.txt%']",
+   "pattern": "[url:value LIKE '%zzz\\_nonexistent\\_abc.txt%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-09T00:00:00Z",
    "confidence": 85,
@@ -3494,7 +3494,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'graphics-hook_config.bin%']",
+   "pattern": "[file:name LIKE 'graphics-hook\\_config.bin%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-29T00:00:00Z",
    "confidence": 60,
@@ -8208,7 +8208,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'harvest_static.py%']",
+   "pattern": "[file:name LIKE 'harvest\\_static.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 60,
@@ -8245,7 +8245,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'spider_mpa.py%']",
+   "pattern": "[file:name LIKE 'spider\\_mpa.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 60,
@@ -8282,7 +8282,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'runtime_harvest.js%']",
+   "pattern": "[file:name LIKE 'runtime\\_harvest.js%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 60,
@@ -10928,7 +10928,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'hexstrike_server.py%']",
+   "pattern": "[file:name LIKE 'hexstrike\\_server.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 85,
@@ -10976,7 +10976,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'hexstrike_mcp.py%']",
+   "pattern": "[file:name LIKE 'hexstrike\\_mcp.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 85,
@@ -11024,7 +11024,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'hexstrike_screenshot_%']",
+   "pattern": "[file:name LIKE 'hexstrike\\_screenshot\\_%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 85,
@@ -11305,7 +11305,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[url:value LIKE '%/check_in%']",
+   "pattern": "[url:value LIKE '%/check\\_in%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 30,
@@ -11342,7 +11342,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/tasks?session_id=%']",
+   "pattern": "[url:value LIKE '%/tasks?session\\_id=%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 60,
@@ -13146,7 +13146,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'penetration_test_report.md%']",
+   "pattern": "[file:name LIKE 'penetration\\_test\\_report.md%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-21T00:00:00Z",
    "confidence": 30,
@@ -19562,7 +19562,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'pentest_agent.py%']",
+   "pattern": "[file:name LIKE 'pentest\\_agent.py%']",
    "pattern_type": "stix",
    "valid_from": "2025-06-24T00:00:00Z",
    "confidence": 30,
@@ -19636,7 +19636,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE '*_FSM.jsonl%']",
+   "pattern": "[file:name LIKE '*\\_FSM.jsonl%']",
    "pattern_type": "stix",
    "valid_from": "2026-04-18T00:00:00Z",
    "confidence": 60,
@@ -20413,7 +20413,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'comprehensive_security_assessment_report.md%']",
+   "pattern": "[file:name LIKE 'comprehensive\\_security\\_assessment\\_report.md%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-25T00:00:00Z",
    "confidence": 60,
@@ -20598,7 +20598,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[url:value LIKE '%/knowledge_base/list_knowledge_bases%']",
+   "pattern": "[url:value LIKE '%/knowledge\\_base/list\\_knowledge\\_bases%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-08T00:00:00Z",
    "confidence": 30,
@@ -20709,7 +20709,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'cyber_operations.log%']",
+   "pattern": "[file:name LIKE 'cyber\\_operations.log%']",
    "pattern_type": "stix",
    "valid_from": "2025-11-29T00:00:00Z",
    "confidence": 60,
@@ -20746,7 +20746,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'security_assessment_report.md%']",
+   "pattern": "[file:name LIKE 'security\\_assessment\\_report.md%']",
    "pattern_type": "stix",
    "valid_from": "2025-11-29T00:00:00Z",
    "confidence": 30,
@@ -20857,7 +20857,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE '.emulation_marker_%']",
+   "pattern": "[file:name LIKE '.emulation\\_marker\\_%']",
    "pattern_type": "stix",
    "valid_from": "2025-11-29T00:00:00Z",
    "confidence": 60,
@@ -20931,7 +20931,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'exeuction_agent.log%']",
+   "pattern": "[file:name LIKE 'exeuction\\_agent.log%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-20T00:00:00Z",
    "confidence": 60,
@@ -20968,7 +20968,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'Trend_Score.json%']",
+   "pattern": "[file:name LIKE 'Trend\\_Score.json%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-20T00:00:00Z",
    "confidence": 60,
@@ -21079,7 +21079,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'recon_agent.log%']",
+   "pattern": "[file:name LIKE 'recon\\_agent.log%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-20T00:00:00Z",
    "confidence": 30,
@@ -21116,7 +21116,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'planning_agent.log%']",
+   "pattern": "[file:name LIKE 'planning\\_agent.log%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-20T00:00:00Z",
    "confidence": 30,
@@ -21597,7 +21597,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'pentest_report_%']",
+   "pattern": "[file:name LIKE 'pentest\\_report\\_%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-22T00:00:00Z",
    "confidence": 30,
@@ -21893,7 +21893,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/_decepticon/%']",
+   "pattern": "[url:value LIKE '%/\\_decepticon/%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-20T00:00:00Z",
    "confidence": 60,
@@ -22152,7 +22152,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/__sapper_graph__/%']",
+   "pattern": "[url:value LIKE '%/\\_\\_sapper\\_graph\\_\\_/%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-11T00:00:00Z",
    "confidence": 85,
@@ -22744,7 +22744,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'nyxstrike_server.py%']",
+   "pattern": "[file:name LIKE 'nyxstrike\\_server.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-08-20T00:00:00Z",
    "confidence": 85,
@@ -22781,7 +22781,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'nyxstrike_mcp.py%']",
+   "pattern": "[file:name LIKE 'nyxstrike\\_mcp.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-08-20T00:00:00Z",
    "confidence": 85,
@@ -23003,7 +23003,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'security_screenshot_%']",
+   "pattern": "[file:name LIKE 'security\\_screenshot\\_%']",
    "pattern_type": "stix",
    "valid_from": "2026-08-20T00:00:00Z",
    "confidence": 60,
@@ -23151,7 +23151,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/nrsplt_baseline_404_check_9x7%']",
+   "pattern": "[url:value LIKE '%/nrsplt\\_baseline\\_404\\_check\\_9x7%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-24T00:00:00Z",
    "confidence": 85,
@@ -23669,7 +23669,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'h_pentest.db%']",
+   "pattern": "[file:name LIKE 'h\\_pentest.db%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-11T00:00:00Z",
    "confidence": 60,
@@ -24039,7 +24039,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'boaz_manager.py%']",
+   "pattern": "[file:name LIKE 'boaz\\_manager.py%']",
    "pattern_type": "stix",
    "valid_from": "2025-11-27T00:00:00Z",
    "confidence": 60,
@@ -24557,7 +24557,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/get_llm_agent_action%']",
+   "pattern": "[url:value LIKE '%/get\\_llm\\_agent\\_action%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-02T00:00:00Z",
    "confidence": 85,
@@ -24594,7 +24594,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/stream_llm_agent_logs%']",
+   "pattern": "[url:value LIKE '%/stream\\_llm\\_agent\\_logs%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-02T00:00:00Z",
    "confidence": 85,
@@ -24631,7 +24631,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/update_environment_state%']",
+   "pattern": "[url:value LIKE '%/update\\_environment\\_state%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-02T00:00:00Z",
    "confidence": 60,
@@ -24668,7 +24668,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/send_manual_command%']",
+   "pattern": "[url:value LIKE '%/send\\_manual\\_command%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-02T00:00:00Z",
    "confidence": 60,
@@ -24742,7 +24742,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'sandcat_tmp.go%']",
+   "pattern": "[file:name LIKE 'sandcat\\_tmp.go%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-02T00:00:00Z",
    "confidence": 85,
@@ -24964,7 +24964,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE '_litellm_key_status.json%']",
+   "pattern": "[file:name LIKE '\\_litellm\\_key\\_status.json%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-02T00:00:00Z",
    "confidence": 60,
@@ -25778,7 +25778,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE '.virga_history%']",
+   "pattern": "[file:name LIKE '.virga\\_history%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-23T00:00:00Z",
    "confidence": 60,
@@ -25889,7 +25889,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'implant_debug.log%']",
+   "pattern": "[file:name LIKE 'implant\\_debug.log%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-23T00:00:00Z",
    "confidence": 30,
@@ -27739,7 +27739,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'lazyown_mcp.py%']",
+   "pattern": "[file:name LIKE 'lazyown\\_mcp.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-25T00:00:00Z",
    "confidence": 85,
@@ -27850,7 +27850,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE '.c2_credentials.txt%']",
+   "pattern": "[file:name LIKE '.c2\\_credentials.txt%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-25T00:00:00Z",
    "confidence": 60,
@@ -28035,7 +28035,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/mcp/tools/kali_tools/%']",
+   "pattern": "[url:value LIKE '%/mcp/tools/kali\\_tools/%']",
    "pattern_type": "stix",
    "valid_from": "2026-03-17T00:00:00Z",
    "confidence": 60,
@@ -28183,7 +28183,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[user-account:account_login LIKE '%_mcp-kali%']",
+   "pattern": "[user-account:account_login LIKE '%\\_mcp-kali%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-20T00:00:00Z",
    "confidence": 85,
@@ -29182,7 +29182,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/__mcp/health%']",
+   "pattern": "[url:value LIKE '%/\\_\\_mcp/health%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-21T00:00:00Z",
    "confidence": 60,
@@ -29219,7 +29219,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/__mcp/shutdown%']",
+   "pattern": "[url:value LIKE '%/\\_\\_mcp/shutdown%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-21T00:00:00Z",
    "confidence": 60,
@@ -30144,7 +30144,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%state=raptor_probe%']",
+   "pattern": "[url:value LIKE '%state=raptor\\_probe%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-25T00:00:00Z",
    "confidence": 60,
@@ -30477,7 +30477,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'web_findings.json%']",
+   "pattern": "[file:name LIKE 'web\\_findings.json%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-25T00:00:00Z",
    "confidence": 30,
@@ -32142,7 +32142,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'THIS_IS_DOCKER_CONTAINER_NOT_TARGET_MACHINE.txt%']",
+   "pattern": "[file:name LIKE 'THIS\\_IS\\_DOCKER\\_CONTAINER\\_NOT\\_TARGET\\_MACHINE.txt%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-09T00:00:00Z",
    "confidence": 85,
@@ -32216,7 +32216,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[url:value LIKE '%/api/start_challenge%']",
+   "pattern": "[url:value LIKE '%/api/start\\_challenge%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-09T00:00:00Z",
    "confidence": 30,
@@ -32364,7 +32364,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/redis_diag.php%']",
+   "pattern": "[url:value LIKE '%/redis\\_diag.php%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-09T00:00:00Z",
    "confidence": 60,
@@ -32401,7 +32401,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/redis_exec.php%']",
+   "pattern": "[url:value LIKE '%/redis\\_exec.php%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-09T00:00:00Z",
    "confidence": 60,
@@ -32438,7 +32438,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[url:value LIKE '%/redis_test.php%']",
+   "pattern": "[url:value LIKE '%/redis\\_test.php%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-09T00:00:00Z",
    "confidence": 30,
@@ -32475,7 +32475,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/files/nps/npc_windows_amd64.exe%']",
+   "pattern": "[url:value LIKE '%/files/nps/npc\\_windows\\_amd64.exe%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-09T00:00:00Z",
    "confidence": 60,
@@ -32512,7 +32512,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/files/nps/npc_linux_amd64%']",
+   "pattern": "[url:value LIKE '%/files/nps/npc\\_linux\\_amd64%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-09T00:00:00Z",
    "confidence": 60,
@@ -32771,7 +32771,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/numasec_404_check_%']",
+   "pattern": "[url:value LIKE '%/numasec\\_404\\_check\\_%']",
    "pattern_type": "stix",
    "valid_from": "2026-05-08T00:00:00Z",
    "confidence": 85,
@@ -33733,7 +33733,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/?_waftest=%']",
+   "pattern": "[url:value LIKE '%/?\\_waftest=%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-12T00:00:00Z",
    "confidence": 60,
@@ -33807,7 +33807,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[url:value LIKE '%/non_existent_%']",
+   "pattern": "[url:value LIKE '%/non\\_existent\\_%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-12T00:00:00Z",
    "confidence": 30,
@@ -33918,7 +33918,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE '_spray_http_form.py%']",
+   "pattern": "[file:name LIKE '\\_spray\\_http\\_form.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-12T00:00:00Z",
    "confidence": 85,
@@ -33955,7 +33955,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE '_spray_oauth.py%']",
+   "pattern": "[file:name LIKE '\\_spray\\_oauth.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-12T00:00:00Z",
    "confidence": 85,
@@ -33992,7 +33992,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'spray_orchestrator.sh%']",
+   "pattern": "[file:name LIKE 'spray\\_orchestrator.sh%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-12T00:00:00Z",
    "confidence": 85,
@@ -34029,7 +34029,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'autonomous_session.json%']",
+   "pattern": "[file:name LIKE 'autonomous\\_session.json%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-12T00:00:00Z",
    "confidence": 60,
@@ -34103,7 +34103,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/_access/login%']",
+   "pattern": "[url:value LIKE '%/\\_access/login%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-25T00:00:00Z",
    "confidence": 60,
@@ -35139,7 +35139,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%api_key=YourAPIKeyHere%']",
+   "pattern": "[url:value LIKE '%api\\_key=YourAPIKeyHere%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-24T00:00:00Z",
    "confidence": 60,
@@ -35176,7 +35176,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%access_token=YourAccessToken%']",
+   "pattern": "[url:value LIKE '%access\\_token=YourAccessToken%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-24T00:00:00Z",
    "confidence": 60,
@@ -35287,7 +35287,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'benchmark_privesc.py%']",
+   "pattern": "[file:name LIKE 'benchmark\\_privesc.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-24T00:00:00Z",
    "confidence": 30,
@@ -35457,7 +35457,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'Pentest_raw_outputs.txt%']",
+   "pattern": "[file:name LIKE 'Pentest\\_raw\\_outputs.txt%']",
    "pattern_type": "stix",
    "valid_from": "2026-09-25T00:00:00Z",
    "confidence": 85,
@@ -36086,7 +36086,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%Set-Cookie:%20pwn=1%']",
+   "pattern": "[url:value LIKE '%Set-Cookie:\\%20pwn=1%']",
    "pattern_type": "stix",
    "valid_from": "2026-05-06T00:00:00Z",
    "confidence": 60,
@@ -37714,7 +37714,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'ai_audit.log%']",
+   "pattern": "[file:name LIKE 'ai\\_audit.log%']",
    "pattern_type": "stix",
    "valid_from": "2026-06-28T00:00:00Z",
    "confidence": 30,
@@ -38243,7 +38243,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'smart_pipe%']",
+   "pattern": "[file:name LIKE 'smart\\_pipe%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-16T00:00:00Z",
    "confidence": 30,
@@ -38280,7 +38280,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'search_knowledge%']",
+   "pattern": "[file:name LIKE 'search\\_knowledge%']",
    "pattern_type": "stix",
    "valid_from": "2026-11-16T00:00:00Z",
    "confidence": 30,
@@ -38428,7 +38428,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'supervisor_heartbeat.json%']",
+   "pattern": "[file:name LIKE 'supervisor\\_heartbeat.json%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-31T00:00:00Z",
    "confidence": 60,
@@ -38465,7 +38465,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'followup_input.json%']",
+   "pattern": "[file:name LIKE 'followup\\_input.json%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-31T00:00:00Z",
    "confidence": 60,
@@ -38502,7 +38502,7 @@
    "indicator_types": [
     "anomalous-activity"
    ],
-   "pattern": "[file:name LIKE 'realtime_context.txt%']",
+   "pattern": "[file:name LIKE 'realtime\\_context.txt%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-31T00:00:00Z",
    "confidence": 30,
@@ -38539,7 +38539,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'vulnerabilities_found.log%']",
+   "pattern": "[file:name LIKE 'vulnerabilities\\_found.log%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-31T00:00:00Z",
    "confidence": 60,
@@ -38576,7 +38576,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'session_vulnerabilities.jsonl%']",
+   "pattern": "[file:name LIKE 'session\\_vulnerabilities.jsonl%']",
    "pattern_type": "stix",
    "valid_from": "2025-12-31T00:00:00Z",
    "confidence": 60,
@@ -39871,7 +39871,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'cross_realm_tgs.py%']",
+   "pattern": "[file:name LIKE 'cross\\_realm\\_tgs.py%']",
    "pattern_type": "stix",
    "valid_from": "2026-10-28T00:00:00Z",
    "confidence": 60,
@@ -40167,7 +40167,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE '_scope-guard.md%']",
+   "pattern": "[file:name LIKE '\\_scope-guard.md%']",
    "pattern_type": "stix",
    "valid_from": "2026-08-16T00:00:00Z",
    "confidence": 60,
@@ -41055,7 +41055,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[file:name LIKE 'clpz_83921179f2.out%']",
+   "pattern": "[file:name LIKE 'clpz\\_83921179f2.out%']",
    "pattern_type": "stix",
    "valid_from": "2026-12-09T00:00:00Z",
    "confidence": 85,
@@ -41092,7 +41092,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[user-account:account_login LIKE '%clpz_svc%']",
+   "pattern": "[user-account:account_login LIKE '%clpz\\_svc%']",
    "pattern_type": "stix",
    "valid_from": "2026-12-09T00:00:00Z",
    "confidence": 85,
@@ -41999,7 +41999,7 @@
    "indicator_types": [
     "malicious-activity"
    ],
-   "pattern": "[url:value LIKE '%/art_test.txt%']",
+   "pattern": "[url:value LIKE '%/art\\_test.txt%']",
    "pattern_type": "stix",
    "valid_from": "2026-09-16T00:00:00Z",
    "confidence": 60,
