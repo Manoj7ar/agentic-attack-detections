@@ -5,3 +5,5 @@ Claude-User (claude-code/99.0.0; +https://github.com/clpzbug/clpzcode)
 clpz-diag/1
 clpz-estado/1.0
 clpz-limpeza/1.0
+clpz-s6-tools
+clpz-s9

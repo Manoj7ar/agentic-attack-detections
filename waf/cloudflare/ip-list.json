@@ -280,6 +280,10 @@
     "comment": "artex | medium | ThreatDefence | review by 2027-05-19"
   },
   {
+    "ip": "176.111.37.5",
+    "comment": "clpz | high | Private incident response | review by 2027-06-21"
+  },
+  {
     "ip": "176.121.7.75",
     "comment": "artex | medium | FBI PSA I-120526-PSA | review by 2027-06-03"
   },
@@ -442,6 +446,14 @@
   {
     "ip": "191.187.225.252",
     "comment": "artex | medium | FBI PSA I-120526-PSA | review by 2027-06-03"
+  },
+  {
+    "ip": "191.5.126.28",
+    "comment": "clpz | high | Private incident response | review by 2027-06-21"
+  },
+  {
+    "ip": "192.111.129.145",
+    "comment": "clpz | high | Private incident response | review by 2027-06-21"
   },
   {
     "ip": "192.121.47.20",

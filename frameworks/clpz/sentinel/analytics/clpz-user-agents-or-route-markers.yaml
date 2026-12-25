@@ -3,7 +3,8 @@ name: CLPZ kit user agent or route markers reached a web server
 description: |
   A web server or proxy logged a request with a CLPZ kit marker: a user agent starting CLPZ- or clpz- (the kit
   names its tools: profiling, escalation, IDOR testing, diagnostics, cleanup, state), the clpzhost= query
-  parameter of its login automation, or a /clpz- path of a route it planted on an API gateway. Those strings come
+  parameter of its login automation, a route it planted on an API gateway (/clpz-..., /zqwscnh, /zqx86, /pwn-...),
+  or the h, p and breq query of its raw socket relay. Those strings come
   from one intrusion against a Brazilian government agency in late 2026. It also matches the public clpzcode
   agent's WebFetch user agent and the fixed markers of its built-in probes (clpztest1, clpzcloak, clpzPP9x,
   clpzPlainChallenge123456789, clpzXX7k). A match means the kit is working the service; review what else the
@@ -29,14 +30,16 @@ query: |
   union isfuzzy=true
       (W3CIISLog
           | extend UA=replace_string(csUserAgent, "+", " ")
-          | where UA startswith "CLPZ-" or UA startswith "clpz-" or csUriQuery has "clpzhost=" or csUriStem has "/clpz-"
+          | where UA startswith "CLPZ-" or UA startswith "clpz-" or csUriQuery has "clpzhost=" or csUriStem has_any ("/clpz-", "/zqwscnh", "/zqx86", "/pwn-lua", "/pwn-scan", "/pwn-tcp", "/pwn-log")
+              or (csUriQuery contains "h=" and csUriQuery contains "&p=" and csUriQuery contains "&breq=")
               or UA contains "github.com/clpzbug/clpzcode" or csUriQuery has_any ("clpztest1", "clpzcloak", "clpzPP9x", "clpzPlainChallenge123456789", "clpzXX7k")
           | project TimeGenerated, Source="W3CIISLog", IPAddress=cIP, Target=csHost, Url=strcat(csUriStem, "?", csUriQuery), UserAgent=UA),
       (CommonSecurityLog
-          | where RequestClientApplication startswith "CLPZ-" or RequestClientApplication startswith "clpz-" or RequestURL has "clpzhost=" or RequestURL has "/clpz-"
+          | where RequestClientApplication startswith "CLPZ-" or RequestClientApplication startswith "clpz-" or RequestURL has "clpzhost=" or RequestURL has_any ("/clpz-", "/zqwscnh", "/zqx86", "/pwn-lua", "/pwn-scan", "/pwn-tcp", "/pwn-log")
+              or (RequestURL contains "h=" and RequestURL contains "&p=" and RequestURL contains "&breq=")
               or RequestClientApplication contains "github.com/clpzbug/clpzcode" or RequestURL has_any ("clpztest1", "clpzcloak", "clpzPP9x", "clpzPlainChallenge123456789", "clpzXX7k")
           | project TimeGenerated, Source="CommonSecurityLog", IPAddress=SourceIP, Target=DestinationHostName, Url=RequestURL, UserAgent=RequestClientApplication)
   | summarize Events=count(), FirstSeen=min(TimeGenerated), LastSeen=max(TimeGenerated), SampleURLs=make_set(Url, 10),
       UserAgents=make_set(UserAgent, 5), Sources=make_set(Source) by IPAddress, Target
-version: 1.1.0
+version: 1.2.0
 kind: Scheduled

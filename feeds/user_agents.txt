@@ -117,6 +117,8 @@ clearwing-asm/0.5 (+https://github.com/Lazarus-AI/clearwing)
 clpz-diag/1
 clpz-estado/1.0
 clpz-limpeza/1.0
+clpz-s6-tools
+clpz-s9
 codex_cli_rs/0.0.0 (Unknown 0; unknown) unknown
 codex_cli_rs/0.0.0 (clearwing)
 commonhuman-core/openapi-discover

@@ -405,6 +405,7 @@ resource policy 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@2024-
                 '172.245.89.137'
                 '172.82.66.119'
                 '172.86.84.225'
+                '176.111.37.5'
                 '176.121.7.75'
                 '176.226.140.53'
                 '176.62.228.82'
@@ -434,7 +435,6 @@ resource policy 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@2024-
                 '185.90.164.4'
                 '185.93.93.158'
                 '186.240.202.69'
-                '186.240.202.78'
               ]
               transforms: []
             }
@@ -452,6 +452,7 @@ resource policy 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@2024-
               operator: 'IPMatch'
               negateCondition: false
               matchValue: [
+                '186.240.202.78'
                 '187.103.56.47'
                 '187.15.92.155'
                 '187.15.95.47'
@@ -463,6 +464,8 @@ resource policy 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@2024-
                 '190.211.124.187'
                 '190.47.106.10'
                 '191.187.225.252'
+                '191.5.126.28'
+                '192.111.129.145'
                 '192.121.47.20'
                 '192.163.172.90'
                 '192.163.172.91'
@@ -549,9 +552,6 @@ resource policy 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@2024-
                 '45.153.126.223'
                 '45.161.237.184'
                 '45.172.90.130'
-                '45.199.130.20'
-                '45.204.71.197'
-                '45.5.45.97'
               ]
               transforms: []
             }
@@ -569,6 +569,9 @@ resource policy 'Microsoft.Network/FrontDoorWebApplicationFirewallPolicies@2024-
               operator: 'IPMatch'
               negateCondition: false
               matchValue: [
+                '45.199.130.20'
+                '45.204.71.197'
+                '45.5.45.97'
                 '45.71.45.246'
                 '45.79.183.61'
                 '46.167.234.222'

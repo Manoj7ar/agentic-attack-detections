@@ -866,7 +866,7 @@
    "Type": "AWS::Logs::QueryDefinition",
    "Properties": {
     "Name": "agentic-attack-detections/clpz/CLPZ Kit URI Markers in Web Server Logs",
-    "QueryString": "# Log: web server access logs (Apache or nginx combined format, shipped by the CloudWatch agent)\nparse @message /^(?<c_ip>\\S+) \\S+ (?<cs_username>\\S+) \\[(?<request_time>[^\\]]+)\\] \"(?<cs_method>[A-Z]+) (?<cs_uri_stem>[^?\" ]*)(?:\\?(?<cs_uri_query>[^\" ]*))? [^\"]*\" (?<sc_status>\\d{3}) \\S+(?: \"(?<cs_referer>[^\"]*)\" \"(?<cs_user_agent>[^\"]*)\")?/\n| filter (cs_uri_query like /(?i)clpzhost=/ or cs_uri_stem like /(?i)\\/clpz-/)\n| display @timestamp, @logStream, c_ip, cs_method, cs_uri_stem, cs_uri_query, sc_status, cs_user_agent, @message\n| sort @timestamp desc\n| limit 1000",
+    "QueryString": "# Log: web server access logs (Apache or nginx combined format, shipped by the CloudWatch agent)\nparse @message /^(?<c_ip>\\S+) \\S+ (?<cs_username>\\S+) \\[(?<request_time>[^\\]]+)\\] \"(?<cs_method>[A-Z]+) (?<cs_uri_stem>[^?\" ]*)(?:\\?(?<cs_uri_query>[^\" ]*))? [^\"]*\" (?<sc_status>\\d{3}) \\S+(?: \"(?<cs_referer>[^\"]*)\" \"(?<cs_user_agent>[^\"]*)\")?/\n| filter (cs_uri_query like /(?i)clpzhost=/ or (cs_uri_query like /(?i)h=/ and cs_uri_query like /(?i)&p=/ and cs_uri_query like /(?i)&breq=/) or cs_uri_stem like /(?i)(?:\\/clpz-|\\/zqwscnh|\\/zqx86|\\/pwn-lua|\\/pwn-scan|\\/pwn-tcp|\\/pwn-log)/)\n| display @timestamp, @logStream, c_ip, cs_method, cs_uri_stem, cs_uri_query, sc_status, cs_user_agent, @message\n| sort @timestamp desc\n| limit 1000",
     "LogGroupNames": {
      "Fn::If": [
       "HasAccessLogGroup",
@@ -2826,7 +2826,7 @@
    "Type": "AWS::Logs::QueryDefinition",
    "Properties": {
     "Name": "agentic-attack-detections/clpz/CLPZ Kit URI Markers in Web Server Logs (WAF)",
-    "QueryString": "# Log: AWS WAF logs (an aws-waf-logs-* log group)\nfilter (httpRequest.args like /(?i)clpzhost=/ or httpRequest.uri like /(?i)\\/clpz-/)\n| display @timestamp, @logStream, httpRequest.clientIp, action, httpRequest.httpMethod, httpRequest.uri, httpRequest.args, terminatingRuleId, @message\n| sort @timestamp desc\n| limit 1000",
+    "QueryString": "# Log: AWS WAF logs (an aws-waf-logs-* log group)\nfilter (httpRequest.args like /(?i)clpzhost=/ or (httpRequest.args like /(?i)h=/ and httpRequest.args like /(?i)&p=/ and httpRequest.args like /(?i)&breq=/) or httpRequest.uri like /(?i)(?:\\/clpz-|\\/zqwscnh|\\/zqx86|\\/pwn-lua|\\/pwn-scan|\\/pwn-tcp|\\/pwn-log)/)\n| display @timestamp, @logStream, httpRequest.clientIp, action, httpRequest.httpMethod, httpRequest.uri, httpRequest.args, terminatingRuleId, @message\n| sort @timestamp desc\n| limit 1000",
     "LogGroupNames": {
      "Fn::If": [
       "HasWafLogGroup",
