@@ -105,11 +105,13 @@ def ecs():
                        rule_conditions=[LogsourceCondition(category="registry_set", product="windows")])])
     # Elasticsearch regexes and keyword fields differ from Sigma's: see elastic_values.py.
     from sigma.processing.conditions import IncludeFieldCondition
-    from elastic_values import HOST_FIELDS, CaseFoldTransformation, LuceneRegexTransformation
+    from elastic_values import HOST_FIELDS, CaseFoldTransformation, LuceneRegexTransformation, RequestParametersTransformation
     values_pipeline = ProcessingPipeline(name="Sigma regexes and host name case in Elasticsearch", priority=40, items=[
         ProcessingItem(identifier="ecs_lucene_regex", transformation=LuceneRegexTransformation()),
         ProcessingItem(identifier="ecs_host_case", transformation=CaseFoldTransformation(),
-                       field_name_conditions=[IncludeFieldCondition(fields=HOST_FIELDS)])])
+                       field_name_conditions=[IncludeFieldCondition(fields=HOST_FIELDS)]),
+        ProcessingItem(identifier="ecs_cloudtrail_request_parameters", transformation=RequestParametersTransformation(),
+                       rule_conditions=[LogsourceCondition(product="aws", service="cloudtrail")])])
     return ecs_windows() + ProcessingPipeline(name="ECS process and file fields for non-Windows rules", priority=30, items=[
         ProcessingItem(identifier="ecs_process_fields", transformation=FieldMappingTransformation(process_fields),
                        rule_conditions=[LogsourceCondition(category="process_creation")]),

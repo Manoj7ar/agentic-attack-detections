@@ -46,6 +46,10 @@ CASES = [
      "        userIdentity.principalId|endswith: ':i-0123456789abcdef0'\n        eventType: 'AwsApiCall'",
      ["aws.cloudtrail.user_identity.type", "aws.cloudtrail.user_identity.invoked_by", "user.id", "aws.cloudtrail.event_type"],
      ["userIdentity", "eventType"]),
+    ("    product: aws\n    service: cloudtrail",
+     "    selection:\n        requestParameters.attribute: 'userData'\n        requestParameters.network.public: true\n"
+     "        requestParameters.roleArn|contains: 'AdminRole'\n        requestParameters.userData: null",
+     ["aws.cloudtrail.request_parameters"], ["requestParameters"]),
     ("    product: okta\n    service: okta",
      "    selection:\n        client.userAgent.rawUserAgent|contains: 'agent/'",
      ["user_agent.original"], ["rawUserAgent"]),
