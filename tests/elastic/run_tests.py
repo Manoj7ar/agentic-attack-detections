@@ -165,7 +165,11 @@ def correlation_events(rules, run, stamp):
         for i in range(corr.condition.count + 2):
             doc = ecs_event(event, fields, base.logsource.category, f"{run}-corr-{rule['rule_id']}-{i}", stamp)
             put(doc, group, "198.51.100.7" if group.endswith(".ip") else f"aad-{run}-group")
-            if counted:
+            if counted and counted.group(1) == "counted_request_parameter":
+                # The correlation reads the value out of the request parameter string, as the AWS integration stores it.
+                name = re.search(r"\[\{ \](\w+)=", rule["query"]).group(1)
+                put(doc, "aws.cloudtrail.request_parameters", "{%s=aad-%s-value-%d}" % (name, run, i))
+            elif counted:
                 put(doc, counted.group(1), f"aad-{run}-value-{i}")
             docs.append(doc)
         expect[rule["rule_id"]] = rule["name"]

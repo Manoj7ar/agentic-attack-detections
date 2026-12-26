@@ -1,3 +1,4 @@
+import re
 """Make Sigma values match in Elasticsearch the way Sigma means them.
 
 Three gaps between Sigma and Elasticsearch, closed for the ECS pipeline in convert.py (Lucene and ES|QL):
@@ -291,3 +292,26 @@ class RequestParametersTransformation(DetectionItemTransformation):
         detection_item.field = self.FIELD
         detection_item.value = [SigmaRegularExpression(request_parameter_regex(name, v)) for v in values]
         return detection_item
+
+
+
+COUNTED_REQUEST_PARAMETER = re.compile(r"count_distinct\(requestParameters\.([\w.]+)\)")
+
+
+def esql_request_parameter_count(query):
+    """Count distinct CloudTrail request parameter values from the one string the AWS integration keeps them in.
+
+    Sigma's ES|QL correlation counts requestParameters.<name>, a field the integration does not write, so the
+    count stays 0 and the correlation never fires. Pull the value out of aws.cloudtrail.request_parameters first.
+    """
+    match = COUNTED_REQUEST_PARAMETER.search(query)
+    if not match:
+        return query
+    name = match.group(1)
+    path = r"=\{([^{}]* )? ".replace(" ", "").join(re.escape(key) for key in name.split("."))
+    present = f".*[{{ ]{path}=.*"
+    value = f".*[{{ ]{path}=(\\\\[([^\\\\]]* )?)?([^,}}\\\\]]+).*"
+    extract = ("| eval counted_request_parameter = CASE(aws.cloudtrail.request_parameters RLIKE \"" + present + "\", "
+               "REPLACE(aws.cloudtrail.request_parameters, \"" + value + "\", \"$3\"), null) ")
+    query = query.replace(match.group(0), "count_distinct(counted_request_parameter)")
+    return query.replace("| stats ", extract + "| stats ", 1)

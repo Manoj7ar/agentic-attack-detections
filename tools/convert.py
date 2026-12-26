@@ -168,7 +168,11 @@ def main():
                     # A pipeline rewrites field names on the rule objects it is given, so every backend gets its own copy.
                     out = convert_one(cls, pipe, copy.deepcopy(coll))
                     if out:
-                        done = (label, out[-1] if isinstance(rule, SigmaCorrelationRule) else "\n".join(map(str, out)))
+                        text = out[-1] if isinstance(rule, SigmaCorrelationRule) else "\n".join(map(str, out))
+                        if name == "elastic_esql":
+                            from elastic_values import esql_request_parameter_count
+                            text = esql_request_parameter_count(text)
+                        done = (label, text)
                         break
                 except Exception as exc:  # noqa: BLE001 - report and try the next pipeline
                     last = f"{type(exc).__name__}: {exc}"

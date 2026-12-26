@@ -122,7 +122,8 @@ def from_sigma():
             out = first_conversion(ESQLBackend, SigmaCollection([r.rule for r in rule.rules] + [rule]))
             if not out:
                 raise SystemExit(f"{rel_of(path)}: correlation has no ES|QL conversion")
-            yield {**common(rule, path), "type": "esql", "language": "esql", "query": esql_from(out[-1])}
+            from elastic_values import esql_request_parameter_count
+            yield {**common(rule, path), "type": "esql", "language": "esql", "query": esql_from(esql_request_parameter_count(out[-1]))}
             continue
         if getattr(rule, "_output", True) is False:
             continue
