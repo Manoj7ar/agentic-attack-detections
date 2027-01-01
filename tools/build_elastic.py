@@ -23,6 +23,7 @@ same bytes.
 """
 import argparse
 import copy
+import ipaddress
 import json
 import re
 import sys
@@ -184,8 +185,19 @@ def indicator_rows():
     return sorted(rows, key=lambda r: (r["type"], r["value"]))
 
 
+def indicator_values(r):
+    """The values one row stands for. threat.indicator.ip is an ip field, which holds one address, and the indicator match
+    compares whole values, so an address range is written out as single addresses, as in the Suricata datasets."""
+    if r["type"] not in ("ipv4", "ipv6") or "/" not in r["value"]:
+        return [r["value"]]
+    net = ipaddress.ip_network(r["value"], strict=False)
+    if net.num_addresses > 256:
+        raise SystemExit(f"{r['value']}: this range is too large to list one address at a time for the indicator match")
+    return [str(a) for a in net]
+
+
 def indicator_docs():
-    for r in indicator_rows():
+    for r in (dict(r, value=v) for r in indicator_rows() for v in indicator_values(r)):
         kind, field = IOC_FIELDS[r["type"]]
         doc = {
             "@timestamp": f"{r['reported']}T00:00:00Z",

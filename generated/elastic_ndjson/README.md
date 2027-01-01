@@ -5,7 +5,7 @@ Built by `tools/build_elastic.py` from the Sigma rules, the hand-written ARTEX r
 | File | Contents |
 |---|---|
 | `agentic-attack-detections.ndjson` | Every rule, disabled: Sigma rules as Lucene query rules, Sigma correlations as ES\|QL rules, the hand-written ARTEX rules, and one indicator match rule |
-| `agentic-attack-indicators.ndjson` | Medium and high confidence addresses, domains, URLs and file hashes as ECS `threat.indicator` documents, in `_bulk` format. Addresses past their review date are left out |
+| `agentic-attack-indicators.ndjson` | Medium and high confidence addresses, domains, URLs and file hashes as ECS `threat.indicator` documents, in `_bulk` format. Addresses past their review date are left out, and an address range is written out as single addresses |
 
 ## Import
 
